@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BluePulse - Citizen Complaint Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="nav-logo">
+        <i class="fas fa-bullhorn"></i>
+        <span class="logo-text">BluePulse</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home" class="nav-item active" id="home-link">Home</a>
+        <a href="#dashboard" class="nav-item" id="dashboard-link">Dashboard</a>
+        <a href="#complain" class="nav-item" id="complain-link">Complain</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+      
+    <section id="home" class="page-section">
+      <h1 class="page-title">BluePulse - Citizen Complaint & Information System</h1>
+      <p class="page-description">
+        Register complaints easily and track real-time issues on the shared dashboard.
+      </p>
+      <div class="button-container">
+        <button id="register-complain-btn" class="big-button">
+          <i class="fas fa-edit"></i>
+          Register Complaint
+        </button>
+        <button id="view-dashboard-btn" class="big-button">
+          <i class="fas fa-map-marked-alt"></i>
+          View Dashboard
+        </button>
+      </div>
+    </section>
+
+    <section id="complain" class="page-section hidden">
+      <div class="form-container">
+        <h2 class="form-title">Complaint Registration Form</h2>
+        <p class="form-description">
+          Please provide your details and a description of your complaint.
+        </p>
+        <form id="complaint-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="7105c44a-c889-4710-aecb-b4898a63b801">
+          <input type="hidden" name="success_message" value="✅ Your complaint has been submitted successfully!">
+          <input type="hidden" name="error_message" value="❌ Oops! Something went wrong, please try again.">
+
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first_name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last_name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="address">Complete Postal Address</label>
+            <textarea id="address" name="address" rows="4" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number(s)</label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email ID</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="complaint-details">What is your complaint?</label>
+            <textarea id="complaint-details" name="complaint_details" rows="6" required></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">
+            Submit Complaint
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard" class="page-section hidden">
+      <h2 class="dashboard-title">Live Complaint Dashboard</h2>
+      <p class="dashboard-subtitle">Hover over the dots to see complaint details.</p>
+      <div id="map-container">
+        <div class="dot red-dot" data-place="No Pure Water - Chennai"></div>
+        <div class="dot red-dot" data-place="No Pure Water - Hyderabad"></div>
+        <div class="dot red-dot" data-place="No Pure Water - Delhi"></div>
+        <div class="dot red-dot" data-place="No Pure Water - Mumbai"></div>
+        <div class="dot red-dot" data-place="No Pure Water - Kolkata"></div>
+
+        <div class="dot yellow-dot" data-place="High Turbidity - Bengaluru"></div>
+        <div class="dot green-dot" data-place="Water Quality OK - Pune"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+     BluePulse is a citizen complaint and water quality monitoring system that enables transparency, public grievance redressal, and community-driven solutions. 
+     <p>Designed and developed by Susmitha and Shibani Karthika.</p>
+       All rights reserved.</p>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
